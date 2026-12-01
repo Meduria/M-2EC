@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M^2EC – Memphis Medical Engineering Club</title>
+<style>
+:root{--bg:#f7f3ec;--bg2:#efe8dc;--bur:#6d1230;--bur2:#4a0c20;--tx:#2a1a1f;--mut:#6f5d62;--bd:#d9cfc0;color-scheme:light;--ser:Georgia,"Times New Roman",serif;--san:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--san);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.w{max-width:1140px;margin:auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--bd)}
+.nb{display:flex;align-items:center;gap:18px;height:72px}
+.nb img{height:46px;width:46px;object-fit:contain}.sp{flex:1}
+.links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.links a{padding:6px 0;border-bottom:2px solid transparent}.links a:hover{border-color:var(--bur);color:var(--bur)}
+.ib{background:none;border:1px solid var(--bur);color:var(--bur);width:40px;height:40px;cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:var(--bur);color:var(--bg)}.ib svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+#mb{display:none}#sb{display:none;padding-bottom:14px;position:relative}#sb.open{display:block}
+#sb input{width:100%;background:#fff}
+#res{position:absolute;left:24px;right:24px;background:#fff;border:1px solid var(--bur);display:none;z-index:5}
+#res a{display:block;padding:11px 14px;border-bottom:1px solid var(--bd);font-size:.9rem}#res a:hover{background:var(--bg2)}
+#ml{display:none;flex-direction:column;gap:12px;padding-bottom:16px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}#ml.open{display:flex}
+@media(max-width:820px){.links{display:none}#mb{display:grid}}
+.hero{background:var(--bur);color:var(--bg);padding:96px 0 90px}
+.hg{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+@media(max-width:820px){.hg{grid-template-columns:1fr}}
+.eb{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+.hero h1{font-family:var(--ser);font-size:clamp(3.6rem,11vw,7rem);line-height:1;margin:14px 0 18px;font-weight:700}
+.hero p.t{font-family:var(--ser);font-style:italic;font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 34px;max-width:520px;opacity:.95}
+.btn{background:var(--bg);color:var(--bur);border:2px solid var(--bg);padding:14px 34px;font:600 .85rem var(--san);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:transparent;color:var(--bg)}
+.btn.d{background:var(--bur);color:var(--bg);border-color:var(--bur)}.btn.d:hover{background:transparent;color:var(--bur)}
+.soc{display:flex;gap:10px;margin-top:36px;align-items:center}
+.soc a{width:42px;height:42px;border:1px solid currentColor;display:grid;place-items:center}.soc a:hover{background:var(--bg);color:var(--bur)}
+.soc svg,.msoc svg{width:18px;height:18px;fill:currentColor}
+.panel{border:1px solid rgba(247,243,236,.45);padding:34px}
+.panel h3{font:600 .75rem var(--san);letter-spacing:.25em;text-transform:uppercase;margin:0 0 18px;opacity:.8}
+.panel li{list-style:none;display:flex;gap:16px;align-items:baseline;padding:15px 0;border-top:1px solid rgba(247,243,236,.25);font-family:var(--ser);font-size:1.3rem}
+.panel li span{font:600 .75rem var(--san);opacity:.7;letter-spacing:.1em}.panel ul{margin:0;padding:0}
+section.s{padding:92px 0}section.alt{background:var(--bg2)}
+.hd{display:flex;align-items:baseline;gap:18px;margin-bottom:12px}
+.hd .n{font-family:var(--ser);font-size:1rem;color:var(--bur);border-bottom:2px solid var(--bur);padding-bottom:2px}
+h2{font-family:var(--ser);font-size:clamp(1.9rem,4vw,2.7rem);margin:0;color:var(--bur);font-weight:700}
+.sub{color:var(--mut);margin:0 0 44px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+.card{background:#fff;border:1px solid var(--bd)}
+.img{aspect-ratio:16/10;background:var(--bg2);border-bottom:1px solid var(--bd);position:relative;display:grid;place-items:center;color:var(--mut);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;overflow:hidden}
+.img:before{content:"";position:absolute;inset:14px;border:1px dashed #b9aa97}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.cb{padding:26px}.cb .k{font:600 .72rem var(--san);letter-spacing:.2em;color:var(--bur);text-transform:uppercase}
+.cb h3{font-family:var(--ser);font-size:1.5rem;margin:6px 0 8px}.cb p{margin:0;color:var(--mut);font-size:.95rem}
+.empty{border:1px solid var(--bd);background:#fff;text-align:center;padding:64px 24px;font-family:var(--ser);font-size:1.25rem;color:var(--mut)}
+.empty b{display:block;color:var(--bur);font-size:1.6rem;margin-bottom:6px}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px}
+.m.hid{display:none}
+.ph{aspect-ratio:3/4;background:#b9b3ab;position:relative;overflow:hidden}
+.ph svg{width:100%;height:100%;display:block}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mi{background:#fff;border:1px solid var(--bd);border-top:0;padding:18px;text-align:center}
+.mi h3{font-family:var(--ser);margin:0;font-size:1.2rem}.mi small{color:var(--bur);letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;font-weight:600}
+.msoc{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.msoc a{width:32px;height:32px;border:1px solid var(--bd);display:grid;place-items:center;color:var(--mut)}.msoc a:hover{background:var(--bur);border-color:var(--bur);color:var(--bg)}
+.more{display:flex;justify-content:center;margin-top:34px}
+.more button{border:1px solid var(--bur);color:var(--bur);background:none;padding:12px 28px;font:600 .8rem var(--san);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.more button:hover{background:var(--bur);color:var(--bg)}
+.fb{background:var(--bur);color:var(--bg)}.fb h2{color:var(--bg)}.fb .hd .n{color:var(--bg);border-color:var(--bg)}.fb .sub{color:rgba(247,243,236,.8)}
+.fg{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+@media(max-width:820px){.fg{grid-template-columns:1fr}}
+.fc{background:var(--bg);color:var(--tx);padding:34px}
+label{display:block;font:600 .72rem var(--san);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}label:first-child{margin-top:0}
+input,select,textarea{font:inherit;color:var(--tx);background:#fff;border:1px solid var(--bd);border-radius:0;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--bur);outline-offset:-1px}
+.ok{margin-top:12px;color:var(--bur);display:none}
+footer{background:var(--bur2);color:#e9dfd4;padding:64px 0 30px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+@media(max-width:820px){.ft{grid-template-columns:1fr}}
+.ft img{height:60px;margin-bottom:14px}.ft h4{margin:0 0 14px;font:600 .75rem var(--san);letter-spacing:.22em;text-transform:uppercase;color:#fff}
+.fl{display:flex;flex-direction:column;gap:9px;font-size:.92rem}.fl a:hover{color:#fff;text-decoration:underline}
+.ft .soc{margin-top:18px}
+.cp{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:.8rem;opacity:.75}
+dialog{border:0;border-radius:0;padding:32px;max-width:500px;width:calc(100% - 32px);background:var(--bg);color:var(--tx);border-top:5px solid var(--bur)}
+dialog::backdrop{background:rgba(42,10,20,.7)}dialog h2{font-size:1.7rem}
+.x{float:right;background:none;border:0;font-size:1.6rem;color:var(--mut);cursor:pointer;line-height:1}
+.hero{position:relative;overflow:hidden}.hg{position:relative;z-index:1}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(247,243,236,.16);border-radius:50%;animation:ring 9s ease-in-out infinite}
+.hero:before{width:460px;height:460px;right:-140px;top:-160px}.hero:after{width:300px;height:300px;left:-90px;bottom:-110px;animation-delay:-4s}
+@keyframes ring{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.ecg{position:absolute;left:0;bottom:0;width:100%;height:90px;pointer-events:none;opacity:.55}
+.ecg path{fill:none;stroke:#f7f3ec;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1000;animation:ecg 6s ease-in-out infinite}
+@keyframes ecg{0%{stroke-dashoffset:1000}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-1000}}
+.hero h1 span{display:inline-block;animation:drop 1s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-10deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes up{from{opacity:0;transform:translateY(36px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(247,243,236,.55)}100%{box-shadow:0 0 0 20px rgba(247,243,236,0)}}
+.hero .eb{animation:rise .9s .1s backwards}.hero p.t{animation:rise .9s .85s backwards}
+#join{animation:rise .9s 1.05s backwards,pulse 2.4s 2.2s infinite}
+.hero .soc{animation:rise .9s 1.25s backwards}
+.hero .panel{animation:rise 1s .6s backwards,float 7s 1.8s ease-in-out infinite}
+.panel li{transition:padding .3s,background .3s}.panel li:hover{padding-left:14px;background:rgba(247,243,236,.09)}
+.btn{position:relative;overflow:hidden}
+.btn:before{content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;background:rgba(255,255,255,.35);transform:skewX(-20deg);transition:left .7s}
+.btn:hover:before{left:130%}
+.mq{background:var(--bur2);color:var(--bg);overflow:hidden;white-space:nowrap;padding:16px 0;font:600 .78rem var(--san);letter-spacing:.3em;text-transform:uppercase}
+.mt{display:inline-flex;animation:mq 34s linear infinite}.mt span{padding:0 26px}.mt i{font-style:normal;opacity:.55}
+.mq:hover .mt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0}.rv.in{opacity:1;animation:up .85s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+.hd:after{content:"";flex:1;height:1px;background:var(--bd);transform-origin:left;transform:scaleX(0);transition:transform 1.3s .3s ease}
+.hd.in:after{transform:scaleX(1)}.fb .hd:after{background:rgba(247,243,236,.4)}
+.card,.m{transition:transform .3s ease,box-shadow .3s ease}
+.card:hover,.m:hover{box-shadow:0 22px 44px rgba(109,18,48,.2)}
+.img img{transition:transform .9s ease}.card:hover .img img{transform:scale(1.08)}
+.img:before{transition:inset .4s,border-color .4s}.card:hover .img:before{inset:8px;border-color:var(--bur)}
+.ph img{transition:transform .9s ease}.m:hover .ph img{transform:scale(1.06)}
+.msoc a{transition:transform .25s,background .25s}.msoc a:hover{transform:translateY(-4px)}
+#pg{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:3px;background:var(--bur);transform:scaleX(0);transform-origin:left;z-index:40}
+nav{transition:box-shadow .3s}nav.sc{box-shadow:0 8px 26px rgba(74,12,32,.14)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}.ecg path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="w">
+  <div class="nb">
+   <a href="#top"><img id="logo" src="logo2.png" alt="M^2EC logo" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%236d1230'/%3E%3Ctext x='20' y='26' font-size='15' font-weight='700' text-anchor='middle' fill='%23f7f3ec' font-family='Georgia,serif'%3EM²%3C/text%3E%3C/svg%3E&quot;"></a>
+   <div class="sp"></div>
+   <div class="links"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#members">Members</a><a href="#feedback">Feedback</a></div>
+   <button class="ib" id="sbtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+   <button class="ib" id="mb" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div id="ml"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#members">Members</a><a href="#feedback">Feedback</a></div>
+  <div id="sb"><input id="q" type="search" placeholder="Search the whole website…" autocomplete="off"><div id="res"></div></div>
+ </div>
+</nav>
+
+<div id="pg"></div>
+<header class="hero" id="top">
+ <svg class="ecg" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1000" d="M0 60H300L330 60 345 18 365 96 385 40 400 60H700L730 60 745 18 765 96 785 40 800 60H1200"/></svg>
+ <div class="w hg">
+  <div>
+   <div class="eb">Memphis Medical Engineering Club</div>
+   <h1>M^2EC</h1>
+   <p class="t">Imagine a world without medical engineering</p>
+   <button class="btn" id="join">Join us</button>
+   <div class="soc"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></a></div>
+  </div>
+  <div class="panel"><h3>Currently building</h3><ul><li><span>01</span>Artificial Kidney</li><li><span>02</span>Bionic Arm</li><li><span>03</span>Heart Rate Sensor</li></ul></div>
+ </div>
+</header>
+<div class="mq" aria-hidden="true"><div class="mt"><span>Medical Engineering</span><i>◆</i><span>Prosthetics</span><i>◆</i><span>Biomedical Devices</span><i>◆</i><span>Sensors</span><i>◆</i><span>Innovation</span><i>◆</i><span>Medical Engineering</span><i>◆</i><span>Prosthetics</span><i>◆</i><span>Biomedical Devices</span><i>◆</i><span>Sensors</span><i>◆</i><span>Innovation</span><i>◆</i></div></div>
+
+<section class="s" id="projects" data-t="Projects Artificial Kidney Bionic Arm Heart rate sensor">
+ <div class="w">
+  <div class="hd"><span class="n">01</span><h2>Our Projects</h2></div>
+  <p class="sub">Three engineering projects our members are developing right now.</p>
+  <div class="grid">
+   <div class="card"><div class="img">Project image<img src="artificial-kidney.png" alt="Artificial Kidney" onerror="this.remove()"></div><div class="cb"><div class="k">Project 01</div><h3>Artificial Kidney</h3><p>A compact filtration system aimed at supporting patients who rely on dialysis.</p></div></div>
+   <div class="card"><div class="img">Project image<img src="bionic-arm.jpeg" alt="Bionic Arm" onerror="this.remove()"></div><div class="cb"><div class="k">Project 02</div><h3>Bionic Arm</h3><p>A low-cost prosthetic arm controlled by muscle signals to restore everyday movement.</p></div></div>
+   <div class="card"><div class="img">Project image<img src="heart-rate-sensor.png" alt="Heart Rate Sensor" onerror="this.remove()"></div><div class="cb"><div class="k">Project 03</div><h3>Heart Rate Sensor</h3><p>A wearable sensor that tracks heart rate in real time and logs it for analysis.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="s alt" id="research" data-t="Published researches papers publications">
+ <div class="w">
+  <div class="hd"><span class="n">02</span><h2>Published Research</h2></div>
+  <p class="sub">Papers and publications from the club.</p>
+  <div class="empty"><b>No publications yet</b>Our first research papers will appear here.</div>
+ </div>
+</section>
+
+<section class="s" id="members" data-t="Members organizers team Omar Momen Mohamed Tarek Jowayreya Mohamed Younis Ahmed Wael Ahmed Tamer Abdelhamid">
+ <div class="w">
+  <div class="hd"><span class="n">03</span><h2>Our Members</h2></div>
+  <p class="sub">The organizers and members behind M^2EC.</p>
+  <div class="members" id="mg"></div>
+  <div class="more"><button id="mr">Show more ›</button></div>
+ </div>
+</section>
+
+<section class="s fb" id="feedback" data-t="Suggestions and reviews feedback about the club and projects">
+ <div class="w fg">
+  <div><div class="hd"><span class="n">04</span><h2>Suggestions &amp; Reviews</h2></div><p class="sub">Your opinion shapes the club. Share a suggestion, a review of our projects, or an idea for what we should build next.</p></div>
+  <form class="fc" id="fs">
+   <label>Name (optional)</label><input name="n">
+   <label>Your suggestion or review</label><textarea name="m" rows="5" required></textarea>
+   <p style="margin-bottom:0"><button class="btn d" type="submit">Send feedback</button></p><div class="ok" id="fok">Opening WhatsApp to send your message…</div>
+  </form>
+ </div>
+</section>
+
+<footer id="contact">
+ <div class="w">
+  <div class="ft">
+   <div><img src="logo1.png" alt="M^2EC logo" onerror="this.onerror=null;this.src=document.getElementById('logo').src"><p style="max-width:340px;margin:0">Memphis Medical Engineering Club. Imagine a world without medical engineering.</p>
+    <div class="soc"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></a>
+    <a href="https://wa.me/201092664583" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.200c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .500l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.400.300.200.500.100.700-.1l.9-1.100c.2-.3.400-.2.700-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.300Z"/></svg></a></div></div>
+   <div class="fl"><h4>Explore</h4><a href="#projects">Projects</a><a href="#research">Research</a><a href="#members">Members</a><a href="#feedback">Feedback</a></div>
+   <div class="fl"><h4>Policies</h4><a href="#" data-pol="privacy">Privacy Policy</a><a href="#" data-pol="terms">Terms of Use</a><a href="#" data-pol="data">Data Usage</a></div>
+  </div>
+  <div class="cp">© 2026 M^2EC – Memphis Medical Engineering Club. All rights reserved.</div>
+ </div>
+</footer>
+
+<dialog id="jd"><button class="x" data-close>×</button><h2 style="margin-top:0;color:var(--bur);font-family:var(--ser)">Join M^2EC</h2>
+ <form id="fj">
+  <label>Name</label><input name="name" required>
+  <label>Phone number</label><input name="phone" type="tel" required>
+  <label>University ID number</label><input name="uid" required>
+  <label>School</label><input name="school" required>
+  <label>Which field do you find most attractive?</label>
+  <select name="field" required><option value="">Choose…</option><option>Prosthetics &amp; Bionics</option><option>Biomedical Devices</option><option>Medical Sensors &amp; Electronics</option><option>Biomaterials &amp; Tissue Engineering</option><option>Medical Imaging &amp; AI</option><option>Other</option></select>
+  <label>What are your skills?</label><textarea name="skills" rows="3" required></textarea>
+  <p style="margin-bottom:0"><button class="btn d" type="submit" style="width:100%">Send via WhatsApp</button></p>
+ </form></dialog>
+<dialog id="pd"><button class="x" data-close>×</button><h2 id="pt" style="margin-top:0;color:var(--bur);font-family:var(--ser)"></h2><p id="pb" style="color:var(--mut)"></p></dialog>
+
+<script>
+var WA="201092664583";
+function wa(t){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank")}
+var jd=document.getElementById("jd");
+document.getElementById("join").onclick=function(){jd.showModal()};
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
+document.getElementById("fj").onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);
+ wa("New M^2EC join request\nName: "+f.get("name")+"\nPhone: "+f.get("phone")+"\nUniversity ID: "+f.get("uid")+"\nSchool: "+f.get("school")+"\nField of interest: "+f.get("field")+"\nSkills: "+f.get("skills"));jd.close();e.target.reset()};
+document.getElementById("fs").onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);
+ wa("M^2EC feedback\nFrom: "+(f.get("n")||"Anonymous")+"\n"+f.get("m"));document.getElementById("fok").style.display="block";e.target.reset()};
+var pol={privacy:["Privacy Policy","We collect only the details you submit (such as name, phone and university ID) to contact you about club activities. We never sell your data."],terms:["Terms of Use","By using this site you agree to use it respectfully and lawfully. Club content belongs to M^2EC and its members."],data:["Data Usage","Forms open WhatsApp with your message pre-filled. Nothing is stored on this website."]};
+document.querySelectorAll("[data-pol]").forEach(function(a){a.onclick=function(e){e.preventDefault();var p=pol[a.dataset.pol];document.getElementById("pt").textContent=p[0];document.getElementById("pb").textContent=p[1];document.getElementById("pd").showModal()}});
+/* Members: drop a PNG portrait at members/<name>.png to replace the grey placeholder. Social links are placeholders. */
+var M=[["Omar Momen","Organizer"],["Mohamed Tarek","Organizer"],["Jowayreya","Organizer"],["Mohamed Younis","Member"],["Ahmed Wael","Member"],["Ahmed Tamer","Member"],["Abdelhamid","Member"]];
+var ic={i:'<svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M4 9h4v11H4V9Zm2-6a2.200 2.200 0 1 1 0 4.400A2.200 2.200 0 0 1 6 3Zm5 6h3.800v1.600c.6-1 1.900-1.900 3.800-1.900 4 0 4.400 2.600 4.400 6V20h-4v-4.800c0-1.200 0-2.700-1.700-2.700s-2 1.300-2 2.600V20h-4V9Z"/></svg>',f:'<svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.2-1.400 1.500-1.400H17V2h-2.600C11.200 2 10 3.600 10 6v2H8v3h2v11h4V11h2.600l.4-3h-3Z"/></svg>'};
+var g=document.getElementById("mg"),h="";
+M.forEach(function(m,i){var s=m[0].toLowerCase().replace(/\s+/g,"-");
+ h+='<div class="m'+(i>2?' hid':'')+'"><div class="ph"><svg viewBox="0 0 90 120"><rect width="90" height="120" fill="#b9b3ab"/><circle cx="45" cy="44" r="18" fill="#e2ded8"/><path d="M10 120c0-26 15-40 35-40s35 14 35 40Z" fill="#e2ded8"/></svg><img src="members/'+s+'.png" alt="'+m[0]+'" onerror="this.remove()"></div><div class="mi"><h3>'+m[0]+'</h3><small>'+m[1]+'</small><div class="msoc"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">'+ic.i+'</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">'+ic.l+'</a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">'+ic.f+'</a></div></div></div>'});
+g.innerHTML=h;
+var mr=document.getElementById("mr");
+mr.onclick=function(){var o=mr.dataset.o!=="1";g.querySelectorAll(".m").forEach(function(el,i){if(i>2)el.classList.toggle("hid",!o)});mr.dataset.o=o?"1":"0";mr.textContent=o?"Show less ‹":"Show more ›"};
+var sb=document.getElementById("sb"),q=document.getElementById("q"),res=document.getElementById("res");
+document.getElementById("sbtn").onclick=function(){sb.classList.toggle("open");if(sb.classList.contains("open"))q.focus()};
+document.getElementById("mb").onclick=function(){document.getElementById("ml").classList.toggle("open")};
+var idx=[["Home","#top","M^2EC Imagine a world without medical engineering join us instagram"],["Projects","#projects",document.getElementById("projects").dataset.t],["Published Research","#research",document.getElementById("research").dataset.t+" no researches yet"],["Members","#members",document.getElementById("members").dataset.t],["Suggestions & Reviews","#feedback",document.getElementById("feedback").dataset.t],["Policies & Footer","#contact","privacy terms policies data usage instagram whatsapp contact"]];
+q.oninput=function(){var v=q.value.trim().toLowerCase();if(!v){res.style.display="none";return}
+ var r=idx.filter(function(x){return (x[0]+" "+x[2]).toLowerCase().indexOf(v)>-1});
+ res.innerHTML=r.length?r.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join(""):'<a>No results</a>';res.style.display="block"};
+res.onclick=function(){res.style.display="none";sb.classList.remove("open");q.value=""};
+/* motion */
+var h1=document.querySelector('.hero h1');h1.setAttribute('aria-label',h1.textContent);h1.innerHTML=h1.textContent.split('').map(function(c,i){return '<span aria-hidden="true" style="animation-delay:'+(.2+i*.09)+'s">'+c+'</span>'}).join('');
+var els=document.querySelectorAll('.s .hd,.s .sub,.s .card,.s .m,.s .empty,.s .fc,.s .more,.ft>div,.cp');
+els.forEach(function(el){el.classList.add('rv');var i=[].indexOf.call(el.parentElement.children,el);el.style.setProperty('--d',(i%4)*.13+'s')});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}
+document.querySelectorAll('.card,.m').forEach(function(el){el.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+x*9+'deg) rotateX('+(-y*9)+'deg) translateY(-6px)'});el.addEventListener('pointerleave',function(){el.style.transform=''})});
+var pg=document.getElementById('pg'),nv=document.querySelector('nav');
+function sc(){var d=document.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(d>0?scrollY/d:0)+')';nv.classList.toggle('sc',scrollY>10)}
+addEventListener('scroll',sc,{passive:true});sc();
+</script>
+</body>
+</html>
